@@ -1,0 +1,225 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080510;
+    color: white;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+/* Fondo Matrix */
+.matrix {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.columna {
+    position: absolute;
+    top: -150px;
+    color: #ff4778;
+    font-size: 15px;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-shadow: 0 0 8px #ff174f;
+    white-space: nowrap;
+    animation: lluvia linear infinite;
+    opacity: 0.75;
+}
+
+@keyframes lluvia {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(120vh);
+    }
+}
+
+/* Tarjetas */
+.contenedor {
+    width: 90%;
+    max-width: 420px;
+    max-height: 95vh;
+    overflow-y: auto;
+
+    /* Ocultar barra de desplazamiento */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.contenedor::-webkit-scrollbar {
+    display: none;
+}
+
+.tarjeta {
+    background: #21151f;
+    border: 1px solid #6e293d;
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(255, 0, 70, 0.15);
+}
+
+h2 {
+    color: #ff668a;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    background: #100d16;
+    border: 1px solid #a33b58;
+    color: white;
+    border-radius: 7px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #70243d;
+    border: 1px solid #ff668a;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #a83254;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+label {
+    display: block;
+    text-align: left;
+    padding: 10px;
+    margin: 8px 0;
+    background: #120e17;
+    border-radius: 7px;
+}
+
+.oculto {
+    display: none;
+}
+
+#error, #errorHora {
+    color: #ff668a;
+    font-size: 13px;
+}
+
+/* NUEVA RULETA TIPO TRAGAMONEDAS */
+
+.ruleta-contenedor {
+    position: relative;
+    width: 250px;
+    height: 176px;
+    margin: 30px auto;
+    padding: 0;
+    background: #111111;
+    border: none;
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 15px black;
+    overflow: hidden;
+}
+
+/* Ventana donde pasan las opciones */
+.ruleta-ventana {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(
+        90deg,
+        #111111,
+        #292929,
+        #111111
+    );
+}
+
+/* Carril vertical */
+.ruleta {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    transform: translateY(-2248px);
+    transition: transform 5.1s cubic-bezier(0.12, 0.72, 0.18, 1);
+}
+
+/* Cada opción */
+.opcion {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff2525;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 5px #ff0000,
+        0 0 12px #ff0000;
+    border-bottom: 1px solid #444444;
+}
+
+/* Indicador central */
+.indicador {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    border-left: 15px solid #ff2525;
+
+    filter: drop-shadow(0 0 5px red);
+    pointer-events: none;
+}
+
+/* Resultado */
+#resultadoRuleta {
+    color: #ff668a;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+/* Corazón final */
+.corazon {
+    font-size: 110px;
+    color: red;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}

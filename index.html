@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una sorpresa para ti</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="matrix" id="matrix"></div>
+
+<main class="contenedor">
+
+    <!-- Pantalla 1 -->
+    <section id="pantalla1" class="tarjeta">
+        <h2>♥ Una sorpresa para ti ♥</h2>
+        <p>Esto se desbloquea con su nombre</p>
+
+        <input type="text" id="nombre"
+               placeholder="Escribe tu nombre">
+
+        <button onclick="entrar()">Entrar</button>
+        <p id="error"></p>
+    </section>
+
+    <!-- Pantalla 2: Ruleta vertical -->
+    <section id="pantalla2" class="tarjeta oculto">
+        <h2>¡Tenemos un plan especial! ❤️</h2>
+        <p>Gira la ruleta para descubrir qué haremos.</p>
+
+        <div class="ruleta-contenedor">
+
+            <div class="indicador"></div>
+
+            <div class="ruleta-ventana">
+                <div class="ruleta" id="ruleta">
+                </div>
+            </div>
+
+        </div>
+
+        <button id="botonGirar" onclick="girar()">
+            🎲 GIRAR
+        </button>
+
+        <p id="resultadoRuleta"></p>
+
+        <div id="opcionesRuleta" class="oculto">
+            <button onclick="seleccionarPlan()">
+                ❤️ Seleccionar definitivamente
+            </button>
+        </div>
+    </section>
+
+    <!-- Pantalla 3 -->
+    <section id="pantalla3" class="tarjeta oculto">
+        <h2>¿A qué hora puede estar lista?</h2>
+
+        <label><input type="radio" name="hora" value="4 PM"> 4 PM</label>
+        <label><input type="radio" name="hora" value="5 PM"> 5 PM</label>
+        <label><input type="radio" name="hora" value="6 PM"> 6 PM</label>
+        <label><input type="radio" name="hora" value="7 PM"> 7 PM</label>
+        <label><input type="radio" name="hora" value="8 PM"> 8 PM</label>
+
+        <button onclick="confirmar()">Confirmar hora</button>
+        <p id="errorHora"></p>
+    </section>
+
+    <!-- Pantalla 4 -->
+    <section id="pantalla4" class="tarjeta oculto">
+        <h1>❤️</h1>
+        <h2 id="mensajeFinal"></h2>
+        <p id="detalle"></p>
+        <div class="corazon">♥</div>
+        <p>¡La amo muchisimo! ❤️</p>
+    </section>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
